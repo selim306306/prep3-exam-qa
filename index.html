@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f766e">
+<title>مراجعة الصف الثالث الإعدادي — صفحة مؤقتة لفترة الامتحانات</title>
+<style>
+  :root{
+    --bg:#f4f7f6;
+    --card:#ffffff;
+    --ink:#12211f;
+    --ink-soft:#3d5450;
+    --line:#d8e3e0;
+    --brand:#0f766e;
+    --brand-dark:#0b544e;
+    --brand-soft:#e2f1ee;
+    --accent:#b45309;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;
+    font-size:19px;
+    line-height:1.85;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
+
+  header.site{
+    background:var(--brand);
+    color:#fff;
+    padding:20px 14px 18px;
+    text-align:center;
+  }
+  header.site h1{
+    margin:0;
+    font-size:1.28em;
+    line-height:1.6;
+    font-weight:700;
+  }
+  header.site p{
+    margin:8px 0 0;
+    font-size:0.9em;
+    color:#d7eeea;
+  }
+
+  .bar{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    margin:16px 0 6px;
+  }
+  .progress-wrap{flex:1 1 220px;min-width:200px}
+  .progress-text{
+    font-size:0.85em;
+    color:var(--ink-soft);
+    margin:0 0 6px;
+    font-weight:600;
+  }
+  .progress-track{
+    height:12px;
+    background:#dfeae8;
+    border-radius:99px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .progress-fill{
+    height:100%;
+    width:0%;
+    background:var(--brand);
+    border-radius:99px;
+    transition:width .25s ease;
+  }
+  .actions{display:flex;gap:8px;flex-wrap:wrap}
+
+  button{
+    font-family:inherit;
+    font-size:0.95em;
+    cursor:pointer;
+    border-radius:12px;
+    border:1px solid var(--brand);
+    background:#fff;
+    color:var(--brand-dark);
+    padding:11px 16px;
+    font-weight:700;
+    line-height:1.3;
+    min-height:48px;
+  }
+  button:active{transform:translateY(1px)}
+  button.solid{background:var(--brand);color:#fff}
+  button:focus-visible{outline:3px solid #94d3cb;outline-offset:2px}
+
+  nav.tabs{
+    display:flex;
+    gap:8px;
+    margin:14px 0 4px;
+    position:sticky;
+    top:0;
+    z-index:5;
+    background:var(--bg);
+    padding:10px 0;
+    border-bottom:1px solid var(--line);
+  }
+  nav.tabs button{
+    flex:1 1 0;
+    padding:10px 6px;
+    font-size:0.92em;
+    background:#fff;
+    color:var(--ink-soft);
+    border-color:var(--line);
+  }
+  nav.tabs button .count{
+    display:block;
+    font-size:0.8em;
+    font-weight:600;
+    color:var(--brand);
+    margin-top:2px;
+  }
+  nav.tabs button[aria-selected="true"]{
+    background:var(--brand);
+    color:#fff;
+    border-color:var(--brand);
+  }
+  nav.tabs button[aria-selected="true"] .count{color:#cfeeea}
+
+  section.panel{display:none;padding-top:6px}
+  section.panel.active{display:block}
+  .panel h2{
+    font-size:1.05em;
+    margin:18px 0 4px;
+    color:var(--brand-dark);
+  }
+  .panel .hint{
+    font-size:0.82em;
+    color:var(--ink-soft);
+    margin:0 0 12px;
+  }
+
+  article.card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    margin:0 0 12px;
+    overflow:hidden;
+    box-shadow:0 1px 2px rgba(15,118,110,.06);
+  }
+  article.card .q{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    width:100%;
+    text-align:right;
+    background:none;
+    border:0;
+    border-radius:0;
+    padding:15px 14px;
+    font-size:1em;
+    font-weight:700;
+    color:var(--ink);
+    line-height:1.75;
+  }
+  article.card .q .num{
+    flex:0 0 auto;
+    min-width:32px;
+    height:32px;
+    border-radius:50%;
+    background:var(--brand-soft);
+    color:var(--brand-dark);
+    font-size:0.8em;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    margin-top:2px;
+  }
+  article.card .q .txt{flex:1 1 auto}
+  article.card .q .chev{
+    flex:0 0 auto;
+    color:var(--brand);
+    font-size:0.9em;
+    margin-top:3px;
+    transition:transform .2s ease;
+  }
+  article.card.open .q .chev{transform:rotate(180deg)}
+  article.card .a{
+    display:none;
+    padding:0 14px 16px 14px;
+    border-top:1px solid var(--line);
+    margin-top:2px;
+  }
+  article.card.open .a{display:block}
+  article.card .a .label{
+    display:inline-block;
+    font-size:0.78em;
+    font-weight:700;
+    color:var(--brand-dark);
+    background:var(--brand-soft);
+    border-radius:8px;
+    padding:3px 10px;
+    margin:12px 0 6px;
+  }
+  article.card .a p{margin:0 0 8px}
+  article.card .a ul{margin:6px 0 8px;padding-inline-start:22px}
+  article.card .a li{margin:0 0 6px}
+  article.card .a b{color:var(--brand-dark)}
+  .en{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  .m{
+    direction:ltr;
+    unicode-bidi:isolate;
+    display:inline-block;
+    font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:0.97em;
+  }
+  .formula{
+    direction:ltr;
+    unicode-bidi:isolate;
+    display:inline-block;
+    background:#f1f6f5;
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:2px 8px;
+    font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:0.95em;
+  }
+
+  footer.site{
+    margin-top:26px;
+    padding-top:16px;
+    border-top:1px solid var(--line);
+    text-align:center;
+    font-size:0.84em;
+    color:var(--ink-soft);
+    line-height:1.8;
+  }
+  footer.site .warn{color:var(--accent);font-weight:700}
+
+  @media (max-width:400px){
+    body{font-size:18px}
+    header.site h1{font-size:1.15em}
+    button{font-size:0.9em;padding:11px 12px}
+  }
+
+  @media print{
+    :root{--bg:#fff}
+    body{background:#fff;font-size:12pt;color:#000}
+    header.site{background:#fff;color:#000;border-bottom:2px solid #000;padding:0 0 8px}
+    header.site p{color:#000}
+    .bar,nav.tabs,.actions,.progress-wrap{display:none !important}
+    section.panel{display:block !important;padding-top:0}
+    .panel h2{border-bottom:1px solid #000;padding-bottom:4px;margin-top:18px;page-break-after:avoid;color:#000}
+    .panel .hint{display:none}
+    article.card{border:0;border-bottom:1px solid #bbb;border-radius:0;box-shadow:none;margin:0;page-break-inside:avoid}
+    article.card .q{font-weight:700;padding:8px 0 4px}
+    article.card .q .num{background:none;color:#000;min-width:26px;height:auto}
+    article.card .q .chev{display:none}
+    article.card .a{display:block !important;border-top:0;padding:0 0 10px 0}
+    article.card .a .label{background:none;color:#000;padding:0;margin:2px 0 4px}
+    article.card .a b{color:#000}
+    .formula{background:none;border:0;padding:0}
+    footer.site{border-top:1px solid #000;color:#000}
+    footer.site .warn{color:#000}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <h1>مراجعة الصف الثالث الإعدادي</h1>
+  <p>صفحة مؤقتة لفترة الامتحانات — أسئلة وأجوبة</p>
+</header>
+
+<div class="wrap">
+
+  <div class="bar">
+    <div class="progress-wrap">
+      <p class="progress-text" id="progressText">شاهدت ٠ من ٠ سؤال</p>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+    <div class="actions">
+      <button type="button" id="toggleAll" class="solid">افتح الكل</button>
+      <button type="button" id="printBtn">اطبع</button>
+    </div>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="المواد">
+    <button type="button" role="tab" id="tab-math" aria-selected="true" aria-controls="panel-math" data-tab="math">
+      رياضيات<span class="count">…</span>
+    </button>
+    <button type="button" role="tab" id="tab-social" aria-selected="false" aria-controls="panel-social" data-tab="social">
+      دراسات<span class="count">…</span>
+    </button>
+    <button type="button" role="tab" id="tab-english" aria-selected="false" aria-controls="panel-english" data-tab="english">
+      إنجليزي<span class="count">…</span>
+    </button>
+  </nav>
+
+  <section class="panel active" id="panel-math" role="tabpanel" aria-labelledby="tab-math"></section>
+  <section class="panel" id="panel-social" role="tabpanel" aria-labelledby="tab-social"></section>
+  <section class="panel" id="panel-english" role="tabpanel" aria-labelledby="tab-english"></section>
+
+  <footer class="site">
+    <p>المصدر: ملخصات من دروس القوافل التعليمية — صفحة مؤقتة.</p>
+    <p class="warn">الصفحة مؤقتة لفترة الامتحانات، والأسئلة والأجوبة مبنية على الملخصات فقط.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var DATA = {
+    math: {
+      title: "رياضيات",
+      hint: "الجبر والهندسة وحساب المثلثات، مع خطة الامتحان.",
+      items: [
+        { q: "إيه شكل ورقة امتحان الرياضيات، وإزاي أتدرب على الوقت؟",
+          a: "<p>الامتحان <b>١٧ سؤال في بوكليت</b>.</p><p>الفرق بينك وبين غيرك هو التدريب على الوقت: حل <b>نموذج استرشادي كل يوم بساعة أو ساعة ونص</b>.</p>" },
+        { q: "أول حاجة أعملها قبل أي سؤال؟",
+          a: "<p>افهم <b>المطلوب</b>، وحدد <b>في أي درس</b> السؤال، وبعد كده ابدأ الحل.</p>" },
+        { q: "أكمل: ١٢٥ = ٥ أس إيه؟ و ٦٤ تساوي إيه؟",
+          a: "<p><span class=\"formula\">125 = 5³</span></p><p><span class=\"formula\">64 = 8² = 4³ = 2⁶</span></p>" },
+        { q: "عند ضرب قوتين لهما نفس الأساس، وعند قسمتهما، نعمل إيه؟",
+          a: "<p>بشرط أن يكون <b>نفس الأساس</b>:</p><ul><li>الضرب: <b>نجمع الأسس</b>.</li><li>القسمة: <b>نطرح الأسس</b>.</li></ul>" },
+        { q: "٥ × ٥ × ٥ × ٥ تكتب إزاي في صورة أس؟",
+          a: "<p><span class=\"formula\">5 × 5 × 5 × 5 = 5⁴</span></p>" },
+        { q: "إيه الصورة العامة للدالة التربيعية، وصورة الرأس؟",
+          a: "<p><span class=\"formula\">a x² + b x + c</span> وصورة الرأس <span class=\"formula\">a(x − h)² + k</span></p>" },
+        { q: "إزاي أطلع رأس الدالة التربيعية؟",
+          a: "<p>إحداثي الرأس <span class=\"formula\">x = −b / 2a</span>، وبعدها <b>قيمتها</b> بالتعويض في الدالة.</p><p>يعني الرأس = <span class=\"formula\">(−b/2a ، وقيمتها)</span>.</p>" },
+        { q: "إشارة a بتقولي إيه عن منحنى الدالة التربيعية؟ وإيه مجالها؟",
+          a: "<p>إشارة <b>a</b> تحدد إذا كان المنحنى فوق أو تحت، وبالتالي <b>القيمة العظمى</b> أو <b>الصغرى</b>.</p><p>المجال: <b>R</b> (مجموعة الأعداد الحقيقية).</p>" },
+        { q: "إيه مجال الدالة الكسرية؟",
+          a: "<p><b>المقام لا يساوي صفرًا</b>.</p><p>المجال: <b>R ما عدا أصفار المقام</b>، وتكتب بقوسي مجموعة.</p>" },
+        { q: "إيه شرطا تشابه مضلعين؟",
+          a: "<p>١) <b>الزوايا المتناظرة متساوية</b>.</p><p>٢) <b>الأضلاع المتناظرة متناسبة</b> — وكل ضلع لوحده.</p>" },
+        { q: "إيه حالات تشابه المثلثين؟",
+          a: "<ul><li><b>زاويتان</b> متساويتان.</li><li><b>زاوية محصورة</b> بين <b>ضلعين متناسبين</b>.</li><li><b>الأضلاع الثلاثة متناسبة</b>.</li></ul>" },
+        { q: "هل التطابق هو نفسه التشابه؟",
+          a: "<p>لا، <b>التطابق ≠ التشابه</b>.</p>" },
+        { q: "قاعدة التمدد إيه؟",
+          a: "<p><span class=\"formula\">(x , y) → (k x , k y)</span></p>" },
+        { q: "إزاي أستخدم sin و cos و tan من المثلث القائم؟",
+          a: "<p>أول خطوة: <b>حدد الوتر</b>.</p><ul><li><span class=\"formula\">sin = المقابل / الوتر</span></li><li><span class=\"formula\">cos = المجاور / الوتر</span></li><li><span class=\"formula\">tan = المقابل / المجاور</span></li></ul>" },
+        { q: "إيه علاقة الزاويتين الحادتين في المثلث القائم؟",
+          a: "<p>مجموعهما <b>٩٠ درجة</b>، وبالتالي <span class=\"formula\">sin A = cos B</span>.</p>" },
+        { q: "في المثلث ٣٠ – ٦٠ – ٩٠، الضلع المقابل للزاوية ٣٠ إيه علاقته بالوتر؟",
+          a: "<p>الضلع المقابل للزاوية <b>٣٠</b> = <b>نصف الوتر</b>.</p>" },
+        { q: "لما يجي سؤال «أوجد بدون آلة»، أعمل إيه؟",
+          a: "<p>احسب <b>كل نسبة لوحدها</b>، وبعدها اكتبها <b>في مكانها</b> في المسألة.</p>" },
+        { q: "إزاي أحسب الميل؟",
+          a: "<p>الميل = <span class=\"formula\">tan</span> الزاوية، أو <span class=\"formula\">(y₂ − y₁) / (x₂ − x₁)</span>.</p><p><b>صفر</b> للمستقيم الأفقي، و<b>غير معرف</b> عند <b>٩٠</b>.</p>" },
+        { q: "الميل من معادلة المستقيم <span class=\"m\">ax + by + c = 0</span>؟",
+          a: "<p>الميل = <span class=\"formula\">−a / b</span></p>" },
+        { q: "إيه علاقة الميل في المستقيمات المتوازية والعمودية؟",
+          a: "<ul><li><b>المتوازي</b>: نفس الميل.</li><li><b>العمودي</b>: مقلوب بإشارة مخالفة.</li></ul>" },
+        { q: "إيه صيغة معادلة المستقيم بمعلومية الميل ونقطة؟",
+          a: "<p><span class=\"formula\">y − y₁ = m (x − x₁)</span></p>" },
+        { q: "أوجد: <span class=\"m\">(x³)⁵ ÷ (x⁸)²</span>",
+          a: "<p><span class=\"formula\">(x³)⁵ ÷ (x⁸)² = x¹⁵ ÷ x¹⁶ = 1 / x</span></p>" },
+        { q: "في مثلث متساوي الساقين، العمود النازل على القاعدة بيعمل إيه؟",
+          a: "<p><b>ينصف القاعدة</b> (مثال: الضلعان ١٣ و ١٣ ← نصف القاعدة ٥ و ٥).</p>" },
+        { q: "لو مفيش ضلع مقابل في المسألة، أستخدم إيه؟",
+          a: "<p>استخدم <b>cos</b> أو <b>tan</b>.</p>" },
+        { q: "فيثاغورث: ١٣² − ٥² = ١٤٤، يبقى الضلع = ؟",
+          a: "<p><span class=\"formula\">144 = 12²</span> يبقى الضلع = <b>١٢</b>.</p>" },
+        { q: "حل: <span class=\"m\">8ˣ × 9ˣ ÷ 18ˣ = 64</span>",
+          a: "<p><span class=\"formula\">72ˣ ÷ 18ˣ = 4ˣ = 64</span></p><p>يبقى <span class=\"formula\">x = 3</span></p>" },
+        { q: "إيه مقاييس التشتت في الإحصاء؟",
+          a: "<p><b>المدى</b> و<b>الانحراف المعياري</b>.</p>" }
+      ]
+    },
+    social: {
+      title: "دراسات",
+      hint: "من محمد علي إلى ثورة ١٩١٩، ومعها جغرافيا.",
+      items: [
+        { q: "متى خرج الإنجليز من مصر؟ ومتى كانت حملة فريزر؟",
+          a: "<ul><li>خروج الإنجليز: <b>١٨٠٥</b>.</li><li>حملة فريزر: <b>١٨٠٧</b>.</li></ul>" },
+        { q: "إزاي اختار الشعب محمد علي؟",
+          a: "<p>اختاره الشعب <b>بشرط العدل والمشورة</b>.</p>" },
+        { q: "مذبحة القلعة كانت ليه؟",
+          a: "<p>للتخلص من <b>المماليك</b>.</p>" },
+        { q: "عملوا إيه في عمر مكرم؟",
+          a: "<p><b>نفيه إلى دمياط</b>.</p>" },
+        { q: "إيه النظام الاقتصادي اللي اتبعه محمد علي؟",
+          a: "<p>نظام <b>الاحتكار</b> (وليس الالتزام).</p>" },
+        { q: "معاهدة لندن كانت سنة كام؟",
+          a: "<p><b>١٨٤٠</b>.</p>" },
+        { q: "فرمان ١٨٤١ عمل إيه؟",
+          a: "<p>جعل الحكم <b>وراثيًا في أكبر أبناء الأسرة الذكور</b>.</p>" },
+        { q: "مين أول حاكم من أسرة محمد علي؟",
+          a: "<p><b>إبراهيم باشا</b>.</p>" },
+        { q: "عباس باشا عمل إيه؟",
+          a: "<p><b>أغلق</b> ما بناه محمد علي، لكنه <b>شرع أول سكة حديد</b>.</p>" },
+        { q: "خط السكة الحديد القاهرة – الإسكندرية افتُتح في عهد مين؟",
+          a: "<p>في عهد <b>سعيد</b>.</p>" },
+        { q: "اللائحة السعيدية من أعمال مين؟",
+          a: "<p>من أعمال <b>سعيد</b>.</p>" },
+        { q: "أول قرض من بريطانيا كان بداية إيه؟",
+          a: "<p>كان <b>بداية التدخل الأجنبي</b>.</p>" },
+        { q: "إيه شروط امتياز قناة السويس؟",
+          a: "<ul><li><b>٩٩ سنة</b>.</li><li>نصيب مصر <b>١٥٪</b>.</li><li><b>أربعة أخماس</b> العمال مصريين.</li></ul>" },
+        { q: "إيه أهم أعمال إسماعيل؟",
+          a: "<ul><li>افتتاح <b>القناة</b>.</li><li>لقب <b>خديوي</b>.</li><li><b>منع تجارة الرقيق</b>.</li><li><b>زيادة الديون</b>.</li></ul>" },
+        { q: "بعد الديون، إيه اللي حصل في مصر؟",
+          a: "<ul><li><b>بعثة كيف</b>.</li><li><b>المراقبة الثنائية</b>: إنجليزي على الإيرادات وفرنسي على المصروفات.</li><li><b>صندوق الدين</b>.</li><li><b>الوزارة المختلطة</b>.</li></ul>" },
+        { q: "إيه اللي حصل في ٩ سبتمبر ١٨٨١؟",
+          a: "<p><b>المطالب الثلاثة</b>، ومعاها المقولتان: «ما أنتم إلا عبيد إحساننا» و«خلقنا الله أحرارًا».</p>" },
+        { q: "إيه أهم أحداث ١٨٨٢؟",
+          a: "<ul><li><b>ضرب إسكندرية</b>.</li><li><b>كفر الدوار</b>.</li><li><b>خيانة ديليسبس</b> وفتح القناة.</li><li><b>التل الكبير</b>.</li><li><b>نفي عرابي إلى سيلان</b>.</li></ul>" },
+        { q: "إيه سياسة الاحتلال في الفترة ١٨٨٢ – ١٩٥٦؟",
+          a: "<p><b>إهمال</b> التعليم والصناعة والجيش، و<b>الاهتمام بالقطن طويل التيلة</b>.</p>" },
+        { q: "إزاي تطورت الحركة الوطنية؟",
+          a: "<ul><li><b>مصطفى كامل</b>: الجلاء والدستور، والاتفاق الودي <b>١٩٠٤</b>.</li><li><b>محمد فريد</b>: نقابات العمال، ومدارس الشعب الليلية.</li><li><b>سعد زغلول</b> وحزب <b>الوفد</b> و<b>ثورة ١٩١٩</b>.</li></ul>" },
+        { q: "جغرافيا: عدد القارات والمحيطات؟",
+          a: "<p><b>٧ قارات</b> و<b>٥ محيطات</b>.</p>" },
+        { q: "نسبة اليابس والمياه على سطح الأرض؟",
+          a: "<p>اليابس <b>٢٩٪</b>، والمياه <b>٧١٪</b>.</p>" },
+        { q: "الكشوفات الجغرافية اعتمدت على مين؟",
+          a: "<p>اعتمدت على <b>المسلمين</b>، زي <b>البوصلة</b> و<b>الأسطرلاب</b>.</p>" }
+      ]
+    },
+    english: {
+      title: "إنجليزي",
+      hint: "جرامر ومحادثة، والقواعد بالأمثلة.",
+      items: [
+        { q: "الريدنج بيفيدني إزاي في الامتحان؟",
+          a: "<p>الريدنج هو <b>مصدر الكلمات</b> و<b>حروف الجر</b> و<b>التعبيرات</b>.</p><p>واحفظ الكلمة <b>بجملتها</b>، مش لوحدها.</p>" },
+        { q: "في الكلام غير المباشر، لو فعل القول مضارع، الفعل يبقى إيه؟",
+          a: "<p>يفضل <b>مضارع</b>.</p>" },
+        { q: "ولو الجملة فيها <span class=\"en\">just now</span> أو حقيقة عامة؟",
+          a: "<p>الفعل يبقى <b>مضارع</b> كذلك.</p>" },
+        { q: "إزاي أحول الضمائر في الكلام غير المباشر؟",
+          a: "<ul><li><span class=\"en\">me → I</span></li><li><span class=\"en\">her → she</span></li><li><span class=\"en\">him → he</span></li><li><span class=\"en\">them → they</span></li><li><span class=\"en\">us → we</span></li></ul>" },
+        { q: "كلمة <span class=\"en\">then</span> تتحول إزاي؟",
+          a: "<p><span class=\"en\">then → was / were + ing</span></p>" },
+        { q: "و <span class=\"en\">the following day</span>؟",
+          a: "<p><span class=\"en\">the following day → would + المصدر</span></p>" },
+        { q: "و <span class=\"en\">the day before</span>؟",
+          a: "<p><span class=\"en\">the day before → had + p.p.</span></p>" },
+        { q: "المبني للمجهول مع <span class=\"en\">will</span> إزاي؟",
+          a: "<p><span class=\"en\">will be + p.p. + by</span></p>" },
+        { q: "إيه قاعدة الشرط الثالث؟",
+          a: "<p><span class=\"en\">If + had + p.p. → would have + p.p.</span></p><p>والمنفي: <span class=\"en\">wouldn't have been</span>.</p>" },
+        { q: "<span class=\"en\">yet</span> مع المضارع التام المنفي؟",
+          a: "<p><span class=\"en\">hasn't / haven't been + p.p.</span></p>" },
+        { q: "في المقارنة، بنستخدم إيه بعد <span class=\"en\">than</span>؟ والصفة الطويلة؟",
+          a: "<p><span class=\"en\">than + صفة</span>.</p><p>لو الصفة <b>أكثر من مقطع</b> نستخدم <span class=\"en\">more</span>.</p>" },
+        { q: "المحادثة: الرد على <span class=\"en\">Do you ...?</span> و <span class=\"en\">Can I ask you a question?</span>",
+          a: "<p><span class=\"en\">Do you ...? → Yes, I do.</span></p><p><span class=\"en\">Can I ask you a question? → Yes, I can.</span></p>" },
+        { q: "إزاي أختار أداة الاستفهام من الإجابة؟",
+          a: "<p>حسب نوع الإجابة: <span class=\"en\">where</span> للمكان، <span class=\"en\">why</span> للسبب، <span class=\"en\">when</span> للوقت، <span class=\"en\">who</span> للشخص، <span class=\"en\">what</span> للشيء.</p>" },
+        { q: "<span class=\"en\">It was very windy.</span> يعني إيه بالقدرة؟",
+          a: "<p><span class=\"en\">They weren't able to leave.</span></p>" }
+      ]
+    }
+  };
+
+  var AR = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+  function ar(n){
+    return String(n).replace(/[0-9]/g, function(d){ return AR[+d]; });
+  }
+
+  var STORE_KEY = "prep3qa.opened.v1";
+  var panels = {
+    math: document.getElementById("panel-math"),
+    social: document.getElementById("panel-social"),
+    english: document.getElementById("panel-english")
+  };
+  var allCards = [];
+  var opened = {};
+
+  try {
+    var saved = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+    if (saved && typeof saved === "object") opened = saved;
+  } catch (e) { opened = {}; }
+
+  function save(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(opened)); } catch (e) {}
+  }
+
+  var totals = { math: DATA.math.items.length, social: DATA.social.items.length, english: DATA.english.items.length };
+  var grand = totals.math + totals.social + totals.english;
+
+  // build panels
+  ["math", "social", "english"].forEach(function(key){
+    var data = DATA[key];
+    var panel = panels[key];
+    var h = document.createElement("h2");
+    h.textContent = data.title + " — " + ar(data.items.length) + " سؤال";
+    panel.appendChild(h);
+    var hint = document.createElement("p");
+    hint.className = "hint";
+    hint.textContent = data.hint + " اضغط على السؤال يظهر جوابه.";
+    panel.appendChild(hint);
+
+    data.items.forEach(function(item, i){
+      var id = key + "-" + (i + 1);
+      var card = document.createElement("article");
+      card.className = "card";
+      card.dataset.id = id;
+
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "q";
+      btn.setAttribute("aria-expanded", "false");
+      btn.setAttribute("aria-controls", "a-" + id);
+
+      var num = document.createElement("span");
+      num.className = "num";
+      num.textContent = ar(i + 1);
+
+      var txt = document.createElement("span");
+      txt.className = "txt";
+      txt.innerHTML = item.q;
+
+      var chev = document.createElement("span");
+      chev.className = "chev";
+      chev.setAttribute("aria-hidden", "true");
+      chev.textContent = "▾";
+
+      btn.appendChild(num);
+      btn.appendChild(txt);
+      btn.appendChild(chev);
+
+      var ans = document.createElement("div");
+      ans.className = "a";
+      ans.id = "a-" + id;
+      ans.innerHTML = '<span class="label">الإجابة</span>' + item.a;
+
+      card.appendChild(btn);
+      card.appendChild(ans);
+      panel.appendChild(card);
+
+      var entry = { id: id, card: card, btn: btn };
+      allCards.push(entry);
+
+      btn.addEventListener("click", function(){
+        setOpen(entry, !card.classList.contains("open"));
+      });
+    });
+  });
+
+  function setOpen(entry, isOpen, silent){
+    entry.card.classList.toggle("open", isOpen);
+    entry.btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    if (isOpen) { opened[entry.id] = 1; } else { delete opened[entry.id]; }
+    if (!silent) { save(); updateProgress(); updateToggleLabel(); }
+  }
+
+  function updateProgress(){
+    var seen = 0;
+    for (var k in opened) { if (Object.prototype.hasOwnProperty.call(opened, k)) seen++; }
+    if (seen > grand) seen = grand;
+    var pct = grand ? Math.round((seen / grand) * 100) : 0;
+    document.getElementById("progressText").textContent = "شاهدت " + ar(seen) + " من " + ar(grand) + " سؤال";
+    document.getElementById("progressFill").style.width = pct + "%";
+  }
+
+  var toggleBtn = document.getElementById("toggleAll");
+  var allOpen = false;
+
+  function updateToggleLabel(){
+    var activePanel = document.querySelector("section.panel.active");
+    var cards = activePanel ? activePanel.querySelectorAll("article.card") : [];
+    var openInPanel = 0;
+    for (var i = 0; i < cards.length; i++) { if (cards[i].classList.contains("open")) openInPanel++; }
+    allOpen = cards.length > 0 && openInPanel === cards.length;
+    toggleBtn.textContent = allOpen ? "اقفل الكل" : "افتح الكل";
+  }
+
+  toggleBtn.addEventListener("click", function(){
+    var activePanel = document.querySelector("section.panel.active");
+    if (!activePanel) return;
+    var shouldOpen = !allOpen;
+    allCards.forEach(function(entry){
+      if (activePanel.contains(entry.card)) setOpen(entry, shouldOpen, true);
+    });
+    save();
+    updateProgress();
+    updateToggleLabel();
+  });
+
+  document.getElementById("printBtn").addEventListener("click", function(){
+    window.print();
+  });
+
+  // tabs
+  var tabs = Array.prototype.slice.call(document.querySelectorAll("nav.tabs button"));
+  tabs.forEach(function(tab){
+    var key = tab.dataset.tab;
+    tab.querySelector(".count").textContent = ar(totals[key]) + " سؤال";
+    tab.addEventListener("click", function(){
+      tabs.forEach(function(t){
+        var on = t === tab;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      Object.keys(panels).forEach(function(k){
+        panels[k].classList.toggle("active", k === key);
+      });
+      updateToggleLabel();
+    });
+  });
+
+  // restore saved open cards
+  allCards.forEach(function(entry){
+    if (opened[entry.id]) { setOpen(entry, true, true); }
+  });
+  updateProgress();
+  updateToggleLabel();
+
+  // if the tab counts are still placeholders, they are now filled above
+  document.title = "مراجعة الصف الثالث الإعدادي — " + ar(grand) + " سؤال وجواب";
+})();
+</script>
+</body>
+</html>
