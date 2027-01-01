@@ -297,11 +297,15 @@
     <button type="button" role="tab" id="tab-english" aria-selected="false" aria-controls="panel-english" data-tab="english">
       إنجليزي<span class="count">…</span>
     </button>
+    <button type="button" role="tab" id="tab-science" aria-selected="false" aria-controls="panel-science" data-tab="science">
+      علوم<span class="count">…</span>
+    </button>
   </nav>
 
   <section class="panel active" id="panel-math" role="tabpanel" aria-labelledby="tab-math"></section>
   <section class="panel" id="panel-social" role="tabpanel" aria-labelledby="tab-social"></section>
   <section class="panel" id="panel-english" role="tabpanel" aria-labelledby="tab-english"></section>
+  <section class="panel" id="panel-science" role="tabpanel" aria-labelledby="tab-science"></section>
 
   <footer class="site">
     <p>المصدر: ملخصات من دروس القوافل التعليمية — صفحة مؤقتة.</p>
@@ -457,6 +461,48 @@
         { q: "<span class=\"en\">It was very windy.</span> يعني إيه بالقدرة؟",
           a: "<p><span class=\"en\">They weren't able to leave.</span></p>" }
       ]
+    },
+    science: {
+      title: "علوم",
+      hint: "التفاعلات الكيميائية والأكسدة والاختزال، مع طريقة الوزن.",
+      items: [
+        { q: "إيه هو التفاعل الكيميائي؟",
+          a: "<p>عملية <b>كسر الروابط</b> بين جزيئات المواد المتفاعلة، و<b>تكوين روابط جديدة</b> بين جزيئات المواد الناتجة.</p><p>كلمتين تحفظهم: <b>كسر</b> و<b>تكوين</b>.</p>" },
+        { q: "أنواع التفاعلات الكيميائية كام؟ وإيه هما؟",
+          a: "<p><b>أربعة أنواع</b>:</p><ul><li>اتحاد مباشر.</li><li>انحلال حراري.</li><li>إحلال بسيط.</li><li>إحلال مزدوج.</li></ul>" },
+        { q: "أعرف نوع التفاعل من شكل المعادلة إزاي؟",
+          a: "<ul><li><b>اتحاد مباشر</b>: <span class=\"formula\">A + B → AB</span></li><li><b>انحلال حراري</b>: <span class=\"formula\">AB + حرارة → A + B</span></li><li><b>إحلال بسيط</b>: <span class=\"formula\">A + BC → AC + B</span></li><li><b>إحلال مزدوج</b>: <span class=\"formula\">AB + CD → AD + CB</span></li></ul>" },
+        { q: "إيه هي متسلسلة النشاط الكيميائي؟",
+          a: "<p>ترتيب <b>العناصر الفلزية</b> تنازليًا حسب درجة نشاطها الكيميائي، بحيث العنصر اللي فوق <b>يحل محل</b> العنصر اللي تحت.</p>" },
+        { q: "علل: المغنيسيوم يحل محل النحاس في محلول ملحه، ولا يحدث العكس.",
+          a: "<p>الإجابة <b>جزءين</b>:</p><ul><li>المغنيسيوم <b>يسبق</b> النحاس في متسلسلة النشاط، فهو أنشط منه فيحل محله.</li><li>ولا يحدث العكس لأن النحاس <b>يلي</b> المغنيسيوم في المتسلسلة.</li></ul><p>لو كتبت الجزء الأول بس، تاخد نص الدرجة.</p>" },
+        { q: "إزاي أكتب المعادلة الكيميائية؟ وإيه اللي لازم أكون حافظه؟",
+          a: "<p>لازم تحفظ <b>الرموز</b> و<b>التكافؤات</b>، للعناصر وللمجموعات الذرية.</p>" },
+        { q: "أهم رموز العناصر وتكافؤاتها؟",
+          a: "<ul><li><span class=\"m\">Mg</span> مغنيسيوم — ثنائي</li><li><span class=\"m\">Cu</span> نحاس — ثنائي</li><li><span class=\"m\">Na</span> صوديوم — أحادي</li><li><span class=\"m\">Fe</span> حديد — ثنائي وثلاثي</li><li><span class=\"m\">Ag</span> فضة — أحادي</li></ul>" },
+        { q: "المجموعات الذرية وتكافؤاتها؟",
+          a: "<p><b>أحادية</b>: <span class=\"m\">OH</span> هيدروكسيد، <span class=\"m\">NO₃</span> نترات، <span class=\"m\">NO₂</span> نيتريت.</p><p><b>ثنائية</b>: <span class=\"m\">SO₄</span> كبريتات، <span class=\"m\">CO₃</span> كربونات.</p>" },
+        { q: "خطوات كتابة أي معادلة كيميائية؟",
+          a: "<ul><li>اكتب رموز العناصر أو المجموعات تحت بعضها.</li><li>اكتب التكافؤات <b>بالتبادل</b>.</li><li><b>اختصر</b> التكافؤات إن أمكن، والواحد ما يتكتبش.</li></ul>" },
+        { q: "مثال: أثر الحرارة على أكسيد الزئبق الأحمر؟",
+          a: "<p>الصيغة الأول: <span class=\"formula\">HgO</span> (تكافؤ الاتنين ٢، فالتبادل ٢ و٢ وبعدين اختصار).</p><p>بالحرارة: <span class=\"formula\">2HgO → 2Hg + O₂</span></p><p>والنوع: <b>انحلال حراري</b>.</p>" },
+        { q: "إمتى المعادلة تبقى موزونة؟",
+          a: "<p>لما عدد ذرات كل عنصر <b>قبل التفاعل يساوي</b> عددها بعده.</p><p>في المثال السابق الأكسجين دخل ١ وخرج ٢، فضربنا <span class=\"m\">HgO</span> في ٢ — والرقم بيتحط قدام المركب كله، مش قدام الأكسجين لوحده.</p>" },
+        { q: "إحلال فلز محل هيدروجين الماء: الصوديوم مع الماء؟",
+          a: "<p><span class=\"formula\">2Na + 2H₂O → 2NaOH + H₂</span></p><p>التفاعل بيطلع <b>حرارة شديدة وفرقعة</b>، فلازم <b>نظارة واقية</b> وقطعة صوديوم <b>صغيرة جدًا</b>.</p>" },
+        { q: "وإحلال فلز محل هيدروجين الحمض؟",
+          a: "<p>ده نوع تاني من <b>الإحلال البسيط</b>: فلز نشط + حمض ← ملح + هيدروجين.</p>" },
+        { q: "سؤال مشهور: الألومنيوم أنشط من الخارصين، أمّال ليه الخارصين بيطلع الهيدروجين الأول عمليًا؟",
+          a: "<p>لأن الألومنيوم بيتكوّن على سطحه <b>طبقة من أكسيد الألومنيوم</b>، وبتاخد وقت لحد ما تنفصل عن سطحه، فبيبدأ الخارصين يتفاعل قبله.</p><p>نظريًا: الألومنيوم أنشط. عمليًا: الخارصين يسبق.</p>" },
+        { q: "الأكسدة والاختزال: كام مفهوم؟ وإيه التعريف التقليدي؟",
+          a: "<p><b>مفهومين</b>: تقليدي وإلكتروني.</p><p>تقليديًا: <b>الأكسدة</b> عملية كيميائية بيزيد فيها الأكسجين أو يقل الهيدروجين، و<b>الاختزال</b> العكس.</p>" },
+        { q: "أفرّق بين الأكسدة والاختزال والعامل المؤكسد والمختزل إزاي؟",
+          a: "<ul><li>«<b>هي عملية كيميائية</b>...» ← المطلوب <b>أكسدة</b> أو <b>اختزال</b>.</li><li>«<b>هي المادة التي</b>...» ← المطلوب <b>عامل مؤكسد</b> أو <b>عامل مختزل</b>.</li></ul>" },
+        { q: "النماذج الاسترشادية مهمة إزاي؟",
+          a: "<p>الوزارة نزلت حوالي <b>١٦–١٧ نموذج</b> لحد دلوقتي، والإجمالي <b>٢٧ نموذج</b> على مستوى المحافظات.</p><p>الامتحان بقى <b>لكل محافظة</b>، مش زي الثانوية العامة، والنماذج دي أهم حاجة تحلها كلها.</p>" },
+        { q: "بعد التفاعلات الكيميائية، إيه الجزء اللي جاي؟",
+          a: "<p><b>الأكسدة والاختزال</b>، وبعدها <b>الكهربية</b> وقوانينها التلاتة.</p>" }
+      ]
     }
   };
 
@@ -469,7 +515,8 @@
   var panels = {
     math: document.getElementById("panel-math"),
     social: document.getElementById("panel-social"),
-    english: document.getElementById("panel-english")
+    english: document.getElementById("panel-english"),
+    science: document.getElementById("panel-science")
   };
   var allCards = [];
   var opened = {};
@@ -483,11 +530,11 @@
     try { localStorage.setItem(STORE_KEY, JSON.stringify(opened)); } catch (e) {}
   }
 
-  var totals = { math: DATA.math.items.length, social: DATA.social.items.length, english: DATA.english.items.length };
-  var grand = totals.math + totals.social + totals.english;
+  var totals = { math: DATA.math.items.length, social: DATA.social.items.length, english: DATA.english.items.length, science: DATA.science.items.length };
+  var grand = totals.math + totals.social + totals.english + totals.science;
 
   // build panels
-  ["math", "social", "english"].forEach(function(key){
+  ["math", "social", "english", "science"].forEach(function(key){
     var data = DATA[key];
     var panel = panels[key];
     var h = document.createElement("h2");
